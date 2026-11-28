@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head><title>{{ quiz.title }}</title></head>
+<body>
+<h1>{{ quiz.title }}</h1>
+<p>{{ quiz.description }}</p>
+<h2>Questions</h2>
+<ul>
+{% for q in questions %}
+<li>{{ q.text }}</li>
+{% empty %}
+<li>No questions yet.</li>
+{% endfor %}
+</ul>
+<a href="{% url 'take_quiz' quiz.id %}">Take Quiz</a>
+</body>
+</html>

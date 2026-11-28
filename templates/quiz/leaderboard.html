@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<head><title>Leaderboard</title></head>
+<body>
+<h1>Leaderboard - {{ quiz.title }}</h1>
+<ul>
+{% for a in attempts %}
+<li>{{ a.user.username }} - Score: {{ a.score }}</li>
+{% empty %}
+<li>No attempts yet.</li>
+{% endfor %}
+</ul>
+</body>
+</html>

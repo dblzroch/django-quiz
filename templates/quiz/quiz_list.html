@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<head><title>Quizzes</title></head>
+<body>
+<h1>Quizzes</h1>
+<ul>
+{% for q in quizzes %}
+<li><a href="{% url 'quiz_detail' q.id %}">{{ q.title }}</a></li>
+{% empty %}
+<li>No quizzes available.</li>
+{% endfor %}
+</ul>
+</body>
+</html>

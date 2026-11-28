@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head><title>Take Quiz: {{ quiz.title }}</title></head>
+<body>
+<h1>{{ quiz.title }}</h1>
+<form method="post">
+{% csrf_token %}
+{% for q in questions %}
+<h3>{{ q.text }}</h3>
+{% for c in q.choices.all %}
+<label><input type="radio" name="question_{{ q.id }}" value="{{ c.id }}"> {{ c.text }}</label><br>
+{% endfor %}
+{% endfor %}
+<button type="submit">Submit</button>
+</form>
+</body>
+</html>
